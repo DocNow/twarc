@@ -252,6 +252,14 @@ In this example the output file contains all of the user profiles of the publicl
 
 Note that likes of tweets that are not publicly accessible, or likes by accounts that are protected will not be retrieved by either of these methods. Therefore, the metrics available on a tweet object (under the `public_metrics.like_count` field) will likely be higher than the number of likes you can retrieve via the Twitter API using these endpoints.
 
+## Quotes
+
+Use `twarc2 quotes` to retrieve tweets that quote a given tweet. Add
+`--exclude-replies` or `--exclude-retweets` to filter the results. You can
+combine both flags:
+
+    twarc2 quotes 123456789 --exclude-replies --exclude-retweets
+
 ## Retweets
 
 You can retrieve the user profiles of publicly accessible accounts that have retweeted a specific tweet, using the `retweeted_by` command and the ID of the tweet as an identifier. For example:
