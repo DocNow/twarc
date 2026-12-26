@@ -371,22 +371,24 @@ def command_line_search_options(f):
     return f
 
 
-def command_line_timelines_options(f):
-    """
-    Decorator for common timelines command line options
-    """
+def command_line_exclusion_options(f):
     f = click.option(
         "--exclude-replies",
         is_flag=True,
         default=False,
-        help="Exclude replies from timeline",
+        help="Exclude replies from results",
     )(f)
     f = click.option(
         "--exclude-retweets",
         is_flag=True,
         default=False,
-        help="Exclude retweets from timeline",
+        help="Exclude retweets from results",
     )(f)
+    return f
+
+
+def command_line_timelines_options(f):
+    f = command_line_exclusion_options(f)
     f = click.option(
         "--use-search",
         is_flag=True,
@@ -985,15 +987,16 @@ def retweeted_by(T, tweet_id, outfile, limit, max_results, hide_progress):
 @click.option(
     "--limit",
     default=0,
-    help="Maximum number of retweeting users to retrieve. Increments of 100 or --max-results if set.",
+    help="Maximum number of quote tweets to retrieve. Increments of 100 or --max-results if set.",
     type=int,
 )
 @click.option(
     "--max-results",
     default=100,
-    help="Maximum number of users (retweets) per page of results. Default and maximum is 100.",
+    help="Maximum number of quote tweets per page of results. Default and maximum is 100.",
     type=int,
 )
+@command_line_exclusion_options
 @command_line_expansions_shortcuts
 @command_line_expansions_options
 @command_line_progressbar_option

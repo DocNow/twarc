@@ -180,6 +180,14 @@ class Twarc2:
                 else end_time
             )
 
+        excludes = []
+        if kwargs.pop("exclude_retweets", False):
+            excludes.append("retweets")
+        if kwargs.pop("exclude_replies", False):
+            excludes.append("replies")
+        if excludes:
+            params["exclude"] = ",".join(excludes)
+
         # Any other parameters passed as is,
         # these include backfill_minutes, next_token, pagination_token, sort_order
         params = {**params, **{k: v for k, v in kwargs.items() if v is not None}}
@@ -1249,16 +1257,10 @@ class Twarc2:
             media_fields=media_fields,
             poll_fields=poll_fields,
             place_fields=place_fields,
+            exclude_retweets=exclude_retweets,
+            exclude_replies=exclude_replies,
             pagination_token=pagination_token,
         )
-
-        excludes = []
-        if exclude_retweets:
-            excludes.append("retweets")
-        if exclude_replies:
-            excludes.append("replies")
-        if len(excludes) > 0:
-            params["exclude"] = ",".join(excludes)
 
         for response in self.get_paginated(url, params=params):
             # can return without 'data' if there are no results
@@ -1560,9 +1562,13 @@ class Twarc2:
         user_fields=None,
         max_results=100,
         pagination_token=None,
+        exclude_retweets=False,
+        exclude_replies=False,
     ):
         """
         Retrieve the tweets that quote tweet the given tweet.
+
+        Set exclude_retweets or exclude_replies to filter the results.
 
         """
         url = f"https://api.twitter.com/2/tweets/{tweet_id}/quote_tweets"
@@ -1572,6 +1578,8 @@ class Twarc2:
             tweet_fields=tweet_fields,
             user_fields=user_fields,
             max_results=max_results,
+            exclude_retweets=exclude_retweets,
+            exclude_replies=exclude_replies,
             pagination_token=pagination_token,
         )
 
